@@ -373,14 +373,8 @@ a.tl:hover { color: var(--tl-ink); }
 .dk-legend .s { --sw: var(--tl-accent); }
 .dk-legend .g { --sw: var(--tl-accent-soft); }
 .early { display: flex; flex-direction: column; gap: 0.625rem; padding: 1.125rem; background: var(--dark-card); border: 1px solid var(--dark-line); border-radius: 4px; }
-.early label { font-weight: 700; font-size: 1rem; color: #ffffff; }
-.early .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.early input { flex: 1 1 12rem; min-width: 0; min-height: 48px; padding: 0 0.875rem; border: 1.5px solid var(--dark-line); border-radius: 4px; background: var(--ink); color: #ffffff; font: inherit; font-size: 1rem; }
-.early input::placeholder { color: var(--on-dark-2); }
-.early .go { --btn: #ffffff; color: var(--ink); }
-.early .go:hover { background: var(--tl-accent-soft); color: var(--ink); }
+.early .soon { font-weight: 700; font-size: 1rem; color: #ffffff; }
 .early .hint { font-size: 0.875rem; color: var(--on-dark-2); }
-.early .msg { font-size: 0.9375rem; color: #f29a62; font-weight: 500; }
 
 /* Learn section */
 .lnsec { background: var(--ln-page); color: var(--ln-ink); border-top: 1px solid var(--ln-line); }
@@ -560,7 +554,7 @@ footer .wrap { padding-block: 1.75rem; }
           Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(go);
         })();
         </script>
-        <nav class="jump" aria-label="Open a product"><a class="j-tl" href="https://dn1yvpcd2depb.cloudfront.net">Touchline ↗</a><a class="j-dk" href="#early">Desk access ↓</a><a class="j-ln" href="https://ed-insights-ai.github.io/touchline-learn/">Learn ↗</a></nav>
+        <nav class="jump" aria-label="Open a product"><a class="j-tl" href="https://dn1yvpcd2depb.cloudfront.net">Touchline ↗</a><a class="j-dk" href="#desk">Desk ↓</a><a class="j-ln" href="https://ed-insights-ai.github.io/touchline-learn/">Learn ↗</a></nav>
       </div>
     </div>
   </section>
@@ -581,12 +575,12 @@ footer .wrap { padding-block: 1.75rem; }
           <div class="acts"><a class="go tl-btn" href="https://dn1yvpcd2depb.cloudfront.net">Open Touchline <span aria-hidden="true">↗</span></a><a class="more" href="#touchline">More ↓</a></div>
         </article>
         <article class="card c-dk">
-          <div class="status"><span class="chip dev"><i></i>In development</span><span>Mac and Windows</span></div>
+          <div class="status"><span class="chip dev"><i></i>Coming this spring</span><span>Mac and Windows</span></div>
           <h3>Touchline Desk</h3>
           <p class="what">Look up a player across past seasons, ask about your team, and open the records behind every figure.</p>
           <p class="for">For coaches, players and fans</p>
           <div class="ai-role"><span class="head"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>AI: built in</span><p>Ask in plain words. An AI queries your own copy of the archive, and every figure is recounted before you see it.</p></div>
-          <div class="acts"><a class="go dk-btn" href="#early">Request early access <span aria-hidden="true">↓</span></a><a class="more" href="#desk">More ↓</a></div>
+          <div class="acts"><a class="go dk-btn" href="#desk">See what's coming <span aria-hidden="true">↓</span></a></div>
         </article>
         <article class="card c-ln">
           <div class="status"><span class="chip dev"><i></i>In development</span><span>Free · Module 1 open</span></div>
@@ -695,7 +689,7 @@ footer .wrap { padding-block: 1.75rem; }
   <section class="prod dksec" id="desk">
     <div class="wrap">
       <div class="copy dk-top">
-        <p class="eyebrow">Touchline Desk · in development for Mac and Windows</p>
+        <p class="eyebrow">Touchline Desk · coming this spring for Mac and Windows</p>
         <h2 class="h-display">AI on the data<span class="sub">Every figure recounted</span></h2>
         <p class="lede">Today, knowing how one defender's minutes changed after September means opening nineteen box scores. Desk answers in one sentence, with the nineteen box scores one click away.</p>
         <p class="note sec-note">If a number can't show its work, it doesn't make the answer.&nbsp;<span class="nw">—Ed.</span></p>
@@ -734,16 +728,10 @@ footer .wrap { padding-block: 1.75rem; }
           <li><span><b>A number that doesn't recount is cut.</b> Every figure in an answer has to be found again in the record it came from; a sentence whose figure isn't is removed, not softened.</span></li>
           <li><span><b>Works without AI, too.</b> Pages, search, favorites and the published news need no AI account.</span></li>
         </ul>
-        <form class="early" id="early" novalidate>
-          <noscript><style>.early .row { display: none; }</style></noscript>
-          <label for="early-email">Request early access to Desk</label>
-          <div class="row">
-            <input id="early-email" name="body" type="email" autocomplete="email" placeholder="you@school.edu">
-            <button class="go" type="submit">Open email draft</button>
-          </div>
-          <p class="hint">Opens a note to <a href="mailto:founder@edinsights.ai?subject=Touchline%20Desk%20early%20access">founder@edinsights.ai</a> in your email app. Press send, and we'll write when there's a build to try.</p>
-          <p class="msg" id="early-status" role="status" hidden></p>
-        </form>
+        <div class="early">
+          <p class="soon">Look for Desk this spring</p>
+          <p class="hint">A download for Mac and Windows, announced here when it's ready.</p>
+        </div>
       </div>
       <div class="uses">
         <div class="why">
@@ -971,18 +959,6 @@ footer .wrap { padding-block: 1.75rem; }
   map.addEventListener('click', (e) => pick(e, 18));
 })();
 
-(function () {
-  var form = document.getElementById('early');
-  var status = document.getElementById('early-status');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = document.getElementById('early-email').value.trim();
-    var body = 'Please let me know when Touchline Desk is ready to try.' + (email ? '\n\nReach me at ' + email : '');
-    location.href = 'mailto:founder@edinsights.ai?subject=' + encodeURIComponent('Touchline Desk early access') + '&body=' + encodeURIComponent(body);
-    status.textContent = 'Your email app should now show the note. Press send to finish.';
-    status.hidden = false;
-  });
-})();
 </script>
 </body>
 </html>
